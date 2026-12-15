@@ -1,0 +1,35 @@
+
+# Environment Files
+.env
+.env.*
+!.env.example
+
+# Node Modules
+node_modules/
+
+# Log Files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Build Files
+dist/
+build/
+
+# Testing
+coverage/
+
+# Upload Files
+uploads/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Temporary Files
+*.tmp
+*.temp
