@@ -1,41 +1,41 @@
-name: E-Commerce CI Pipline
-on: 
+
+name: E-Commerce CI Pipeline
+
+on:
   push:
     branches: [main]
 
   pull_request:
     branches: [main]
 
-jobs: 
+jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     defaults:
       run:
-        working-directory: ./node.js 
+        working-directory: ./node.js
 
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-steps: 
-  - name: Checkout Node.js
-    uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: node.js/package-lock.json
 
-  - name: Setup Node.js
-    uses: actions/setup-node@v4
+      - name: Install Dependencies
+        run: npm ci
 
-    with:
-      node-version: 22
-      cache: npm
-      cache-dependency-path: node.js/package-lock.json 
+      - name: Run ESLint
+        run: npm run lint
 
+      - name: Run Jest and Supertest
+        run: npm test
 
-  - name: Install Dependencies
-    run: npm ci
-
-  - name: Run ESLint
-    run: npm run lint
-
-  - name: Run Jest and Supertest
-    run: npm test 
-
-  - name: Generate Coverage
-    run: npm run test:coverage   
+      - name: Generate Coverage
+        run: npm run test:coverage
+  
