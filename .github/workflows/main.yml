@@ -4,7 +4,6 @@ name: E-Commerce CI Pipeline
 on:
   push:
     branches: [main]
-
   pull_request:
     branches: [main]
 
@@ -12,16 +11,16 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: ./node.js
-
-env:
+    env:
       MONGODB_URL: ${{ secrets.MONGODB_URL }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
       JWT_SECRET_KEY_FOR_ADMIN: ${{ secrets.JWT_SECRET_KEY_FOR_ADMIN }}
       SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
       NODE_ENV: test
+
+    defaults:
+      run:
+        working-directory: ./node.js
 
     steps:
       - name: Checkout Code
@@ -45,3 +44,4 @@ env:
 
       - name: Generate Coverage
         run: npm run test:coverage
+
