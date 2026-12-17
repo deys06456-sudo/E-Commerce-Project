@@ -15,6 +15,8 @@ jobs:
     env:
       MONGODB_URL: ${{ secrets.MONGODB_URL }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      JWT_SECRET_KEY_FOR_ADMIN: ${{ secrets.JWT_SECRET_KEY_FOR_ADMIN }}
+      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
       NODE_ENV: test
 
     defaults:
