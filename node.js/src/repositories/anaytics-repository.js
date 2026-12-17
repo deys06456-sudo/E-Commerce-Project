@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const User = require("../models/user.model");
+//const user = require("../models/user.model");
 const Order = require("../models/order.model");
 const Product = require("../models/product.model");
 const Payment = require("../models/payment.model");

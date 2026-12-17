@@ -4,14 +4,23 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "lint": "eslint",
+    "lint:fix": "eslint . --fix",
+    "test":"jest --runInBand",
+    "test:watch": "jest --watchAll",
+    "test:coverage": "jest --coverage --runInBand",
+    "check": "npm run lint && npm test"
   },
+
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+
+
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
@@ -24,5 +33,12 @@
     "mongoose": "^9.13.4",
     "nodemon": "^3.1.14",
     "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
   }
 }

@@ -62,18 +62,12 @@ class AuthController {
                 });
             }
 
-            console.log("2. User active:", user.isActive);
-            console.log("3. Password exists:", !!user.password);
-            console.log("4. Stored password:", user.password);
-
-
             // Compare password
             const isMatch = await bcrypt.compare(
                 password,
                 user.password
             );
 
-            console.log("5. Password matched:", isMatch);
 
             if (!user.isActive || !isMatch) {
                 return res.status(401).json({

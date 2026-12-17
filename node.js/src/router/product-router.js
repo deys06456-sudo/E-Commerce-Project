@@ -14,7 +14,7 @@ router.get(
 );
 
 router.get(
-    '/low-stock/threshold=5',
+    '/low-stock',
     authMiddleware,
     roleMiddleware('admin'),
     productController.getLowStockProducts
